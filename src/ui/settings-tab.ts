@@ -1,6 +1,6 @@
 import { App, PluginSettingTab, Setting } from "obsidian";
 import type GalleryCalloutPlugin from "../main.ts";
-import { COLUMN_OPTIONS } from "../settings.ts";
+import { COLUMN_OPTIONS, MIN_WIDTH } from "../settings.ts";
 
 export class GalleryCalloutSettingTab extends PluginSettingTab {
   private readonly plugin: GalleryCalloutPlugin;
@@ -16,8 +16,26 @@ export class GalleryCalloutSettingTab extends PluginSettingTab {
     containerEl.addClass("gallery-callout-settings");
 
     new Setting(containerEl)
-      .setName("列数")
-      .setDesc("默认每行图片数量。单个 callout 可用 > [!gallery|4] 临时覆盖。")
+      .setName("九宫格边长")
+      .setDesc(
+        "3×3 九宫格的整体边长（px，默认 310）。单张图片保持原比例且宽高都不超过它；多图网格总宽也等于它。",
+      )
+      .addSlider((slider) =>
+        slider
+          .setLimits(MIN_WIDTH, 800, 10)
+          .setValue(this.plugin.settings.width)
+          .setDynamicTooltip()
+          .onChange(async (value) => {
+            this.plugin.settings.width = value;
+            await this.plugin.saveSettings();
+          }),
+      );
+
+    new Setting(containerEl)
+      .setName("多图列数")
+      .setDesc(
+        "5 张及以上时每行图片数。2 张 / 4 张固定两列，3 张固定三列（对齐 Handsome 主题）；单个 callout 可用 > [!gallery|4] 临时覆盖。",
+      )
       .addDropdown((dropdown) => {
         for (const n of COLUMN_OPTIONS) dropdown.addOption(String(n), `${n} 列`);
         dropdown.setValue(String(this.plugin.settings.columns));
@@ -57,7 +75,9 @@ export class GalleryCalloutSettingTab extends PluginSettingTab {
 
     new Setting(containerEl)
       .setName("正方形裁切")
-      .setDesc("开启后图片按 1:1 裁切（cover）；关闭则保留原比例。")
+      .setDesc(
+        "开启后多图按 1:1 裁切（cover）；关闭则保留原比例。单张图片始终保留原比例。",
+      )
       .addToggle((toggle) =>
         toggle.setValue(this.plugin.settings.square).onChange(async (value) => {
           this.plugin.settings.square = value;

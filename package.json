@@ -1,7 +1,7 @@
 {
   "name": "obsidian-plugin-gallery-callout",
-  "version": "0.1.0",
-  "description": "Render > [!gallery] callouts as an image grid (九宫格) in Obsidian.",
+  "version": "0.2.0",
+  "description": "Render > [!gallery] callouts as a Handsome-style image grid (九宫格) in Obsidian.",
   "type": "module",
   "main": "main.js",
   "scripts": {
