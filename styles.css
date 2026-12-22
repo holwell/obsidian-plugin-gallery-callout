@@ -1,0 +1,56 @@
+/* Gallery Callout：把 > [!gallery] 渲染成图片网格（默认三列九宫格）。 */
+
+.callout[data-callout="gallery"] {
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin: 8px 0;
+  mix-blend-mode: normal;
+}
+
+body.gallery-callout-hide-title .callout[data-callout="gallery"] > .callout-title {
+  display: none;
+}
+
+.callout[data-callout="gallery"] > .callout-content {
+  display: grid;
+  grid-template-columns: repeat(var(--gallery-callout-columns, 3), minmax(0, 1fr));
+  gap: var(--gallery-callout-gap, 6px);
+  padding: 0;
+  overflow: visible;
+}
+
+.callout[data-callout="gallery"] > .callout-content > p {
+  display: contents;
+  margin: 0;
+}
+
+.callout[data-callout="gallery"] > .callout-content .internal-embed {
+  display: block;
+}
+
+.callout[data-callout="gallery"] > .callout-content img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: var(--gallery-callout-aspect, 1 / 1);
+  object-fit: var(--gallery-callout-fit, cover);
+  border-radius: var(--gallery-callout-radius, 6px);
+}
+
+/* 单个 callout 覆盖列数：> [!gallery|2] / > [!gallery|4] 等。 */
+.callout[data-callout="gallery"][data-callout-metadata="2"] {
+  --gallery-callout-columns: 2;
+}
+.callout[data-callout="gallery"][data-callout-metadata="3"] {
+  --gallery-callout-columns: 3;
+}
+.callout[data-callout="gallery"][data-callout-metadata="4"] {
+  --gallery-callout-columns: 4;
+}
+.callout[data-callout="gallery"][data-callout-metadata="5"] {
+  --gallery-callout-columns: 5;
+}
+.callout[data-callout="gallery"][data-callout-metadata="6"] {
+  --gallery-callout-columns: 6;
+}

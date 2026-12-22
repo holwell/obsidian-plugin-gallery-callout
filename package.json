@@ -1,0 +1,27 @@
+{
+  "name": "obsidian-plugin-gallery-callout",
+  "version": "0.1.0",
+  "description": "Render > [!gallery] callouts as an image grid (九宫格) in Obsidian.",
+  "type": "module",
+  "main": "main.js",
+  "scripts": {
+    "build": "node build.mjs production",
+    "build:dev": "node build.mjs",
+    "build-to-workdir": "node build.mjs production --target",
+    "check": "tsc -noEmit -skipLibCheck",
+    "test": "node test/run.ts"
+  },
+  "keywords": [
+    "obsidian",
+    "gallery",
+    "callout",
+    "image-grid"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^26.6.5",
+    "esbuild": "^0.25.0",
+    "obsidian": "^1.8.7",
+    "typescript": "^5.9.2"
+  }
+}
