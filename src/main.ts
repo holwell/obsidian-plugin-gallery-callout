@@ -14,7 +14,7 @@ import { Plugin } from "obsidian";
 import { HIDE_TITLE_CLASS, buildStyleState } from "./apply.ts";
 import { GALLERY_SELECTOR, syncGalleryCallouts } from "./dom.ts";
 import { DEFAULT_SETTINGS, normalizeSettings, type PluginSettings } from "./settings.ts";
-import { GalleryLightboxModal } from "./ui/lightbox.ts";
+import { GalleryLightboxModal, type GalleryLightboxItem } from "./ui/lightbox.ts";
 import { GalleryCalloutSettingTab } from "./ui/settings-tab.ts";
 
 /** 这些区域里的点击要放行给 Obsidian（源码切换、调整大小、链接等）。 */
@@ -47,11 +47,30 @@ export default class GalleryCalloutPlugin extends Plugin {
     event.stopImmediatePropagation();
 
     if (event.type === "click") {
-      const src = img.currentSrc || img.src;
-      if (!src) return;
-      new GalleryLightboxModal(this.app, src, img.alt || "").open();
+      this.openLightbox(img);
     }
   };
+
+  /** 收集同一九宫格内可见的图片（跳过隐藏的 10 张以后），从被点的那张开始预览。 */
+  private openLightbox(clicked: HTMLImageElement): void {
+    const callout = clicked.closest(GALLERY_SELECTOR);
+    const content = callout?.querySelector(":scope > .callout-content");
+    const images = content
+      ? Array.from(content.querySelectorAll<HTMLImageElement>("img")).filter(
+          (el) => !el.closest('[data-gallery-hidden="true"]'),
+        )
+      : [clicked];
+    const items: GalleryLightboxItem[] = [];
+    let initialIndex = 0;
+    for (const el of images) {
+      const src = el.currentSrc || el.src;
+      if (!src) continue;
+      if (el === clicked) initialIndex = items.length;
+      items.push({ src, alt: el.alt || "" });
+    }
+    if (!items.length) return;
+    new GalleryLightboxModal(this.app, items, initialIndex).open();
+  }
 
   async onload(): Promise<void> {
     this.settings = normalizeSettings(await this.loadData());
