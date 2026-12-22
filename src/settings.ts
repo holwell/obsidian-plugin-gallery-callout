@@ -1,8 +1,8 @@
 /** 插件设置（data.json）。 */
 
 export interface PluginSettings {
-  /** 九宫格整体边长（3×3 整体宽度/高度上限），px，120..1200。 */
-  width: number;
+  /** 九宫格整体边长占笔记宽度的百分比，10..100。 */
+  widthPercent: number;
   /** 5 张及以上时每行图片数，1..6。 */
   columns: number;
   /** 图片间距，px，0..24。 */
@@ -16,7 +16,7 @@ export interface PluginSettings {
 }
 
 export const DEFAULT_SETTINGS: PluginSettings = {
-  width: 310,
+  widthPercent: 75,
   columns: 3,
   gap: 5,
   radius: 5,
@@ -26,15 +26,22 @@ export const DEFAULT_SETTINGS: PluginSettings = {
 
 export const COLUMN_OPTIONS = [1, 2, 3, 4, 5, 6] as const;
 
-export const MIN_WIDTH = 120;
-export const MAX_WIDTH = 1200;
+export const MIN_WIDTH_PERCENT = 10;
+export const MAX_WIDTH_PERCENT = 100;
 
 export function normalizeSettings(raw: unknown): PluginSettings {
   const out = { ...DEFAULT_SETTINGS };
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) return out;
   const obj = raw as Record<string, unknown>;
-  if (typeof obj.width === "number" && Number.isFinite(obj.width)) {
-    out.width = clamp(Math.round(obj.width), MIN_WIDTH, MAX_WIDTH);
+  if (
+    typeof obj.widthPercent === "number" &&
+    Number.isFinite(obj.widthPercent)
+  ) {
+    out.widthPercent = clamp(
+      Math.round(obj.widthPercent),
+      MIN_WIDTH_PERCENT,
+      MAX_WIDTH_PERCENT,
+    );
   }
   if (typeof obj.columns === "number" && Number.isFinite(obj.columns)) {
     out.columns = clamp(Math.round(obj.columns), 1, 6);

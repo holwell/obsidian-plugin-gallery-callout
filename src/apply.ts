@@ -12,7 +12,10 @@ export interface StyleState {
 export function buildStyleState(settings: PluginSettings): StyleState {
   return {
     vars: {
-      "--gallery-callout-width": `${settings.width}px`,
+      // 百分比：多图网格宽度、单图最大宽度
+      "--gallery-callout-width": `${settings.widthPercent}%`,
+      // 同一百分比的容器查询单位：单图最大高度（= 3×3 九宫格整体边长）
+      "--gallery-callout-width-cqw": `${settings.widthPercent}cqw`,
       "--gallery-callout-columns": String(settings.columns),
       "--gallery-callout-gap": `${settings.gap}px`,
       "--gallery-callout-radius": `${settings.radius}px`,

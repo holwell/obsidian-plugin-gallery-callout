@@ -1,6 +1,6 @@
 import { App, PluginSettingTab, Setting } from "obsidian";
 import type GalleryCalloutPlugin from "../main.ts";
-import { COLUMN_OPTIONS, MIN_WIDTH } from "../settings.ts";
+import { COLUMN_OPTIONS, MAX_WIDTH_PERCENT, MIN_WIDTH_PERCENT } from "../settings.ts";
 
 export class GalleryCalloutSettingTab extends PluginSettingTab {
   private readonly plugin: GalleryCalloutPlugin;
@@ -18,15 +18,15 @@ export class GalleryCalloutSettingTab extends PluginSettingTab {
     new Setting(containerEl)
       .setName("九宫格边长")
       .setDesc(
-        "3×3 九宫格的整体边长（px，默认 310）。单张图片保持原比例且宽高都不超过它；多图网格总宽也等于它。",
+        "3×3 九宫格的整体边长占笔记宽度的百分比（默认 75%）。单张图片保持原比例且宽高都不超过它；多图网格总宽等于它。",
       )
       .addSlider((slider) =>
         slider
-          .setLimits(MIN_WIDTH, 800, 10)
-          .setValue(this.plugin.settings.width)
+          .setLimits(MIN_WIDTH_PERCENT, MAX_WIDTH_PERCENT, 5)
+          .setValue(this.plugin.settings.widthPercent)
           .setDynamicTooltip()
           .onChange(async (value) => {
-            this.plugin.settings.width = value;
+            this.plugin.settings.widthPercent = value;
             await this.plugin.saveSettings();
           }),
       );
