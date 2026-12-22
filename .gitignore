@@ -3,6 +3,7 @@ node_modules/
 *.tsbuildinfo
 main.js
 main.js.map
+styles.css
 .history/
 workdir.json
 .DS_Store

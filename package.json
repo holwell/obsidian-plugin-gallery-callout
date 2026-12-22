@@ -1,6 +1,6 @@
 {
   "name": "obsidian-plugin-gallery-callout",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "Render > [!gallery] callouts as a Handsome-style image grid (九宫格) in Obsidian.",
   "type": "module",
   "main": "main.js",
@@ -17,11 +17,14 @@
     "callout",
     "image-grid"
   ],
-  "license": "MIT",
+  "license": "GPL-3.0-only",
   "devDependencies": {
     "@types/node": "^26.6.5",
     "esbuild": "^0.25.0",
     "obsidian": "^1.8.7",
     "typescript": "^5.9.2"
+  },
+  "dependencies": {
+    "lightgallery": "^3.0.0"
   }
 }

@@ -168,60 +168,18 @@ body.gallery-callout-hide-title .callout[data-callout="gallery"] > .callout-titl
   --gallery-callout-cols: 6;
 }
 
-/* ———— 点击图片后的放大预览弹窗 ———— */
-.modal.gallery-callout-lightbox {
-  width: auto;
-  max-width: 92vw;
-  max-height: 92vh;
-  padding: 0;
+/* ———— lightGallery 灯箱微调 ———— */
+.gallery-callout-lightbox-host {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  z-index: 2000;
 }
 
-.modal.gallery-callout-lightbox .modal-content {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 12px;
-  overflow: hidden;
-  max-height: 90vh;
-}
-
-.gallery-callout-lightbox-stage {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 88vw;
-  height: 78vh;
-  overflow: hidden;
-  touch-action: none;
-  user-select: none;
-}
-
-.gallery-callout-lightbox-stage.is-swipeable {
-  cursor: grab;
-}
-
-.gallery-callout-lightbox-stage.is-dragging {
-  cursor: grabbing;
-}
-
-.gallery-callout-lightbox-img {
-  display: block;
-  width: auto;
-  height: auto;
-  max-width: 100%;
-  max-height: 100%;
-  object-fit: contain;
-  border-radius: var(--gallery-callout-radius, 5px);
-  user-select: none;
-  -webkit-user-drag: none;
-  will-change: transform, opacity;
-}
-
-.gallery-callout-lightbox-counter {
-  font-size: var(--font-ui-small);
-  line-height: 1;
-  color: var(--text-muted);
-  user-select: none;
+.gallery-callout-lightbox-caption {
+  font-size: 13px;
+  line-height: 1.5;
+  opacity: 0.85;
 }

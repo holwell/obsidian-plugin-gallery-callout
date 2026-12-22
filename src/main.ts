@@ -5,7 +5,7 @@
  * 1. 把设置写到 body 的 CSS 变量与 class 上；
  * 2. 观察 DOM，给 `> [!gallery]` callout 标上图片数量与列数属性，
  *    让 styles.css 按 Handsome 主题的九宫格规则渲染；
- * 3. 拦截九宫格图片的点击，打开放大预览弹窗（不进入源码编辑）；
+ * 3. 拦截九宫格图片的点击，用 lightGallery 打开灯箱（不进入源码编辑）；
  *    右上角的嵌入操作按钮（源码切换等）仍放行给 Obsidian。
  *
  * 不解析、不改写任何 Markdown。
@@ -13,8 +13,12 @@
 import { Plugin } from "obsidian";
 import { HIDE_TITLE_CLASS, buildStyleState } from "./apply.ts";
 import { GALLERY_SELECTOR, syncGalleryCallouts } from "./dom.ts";
+import {
+  closeGalleryLightbox,
+  openGalleryLightbox,
+  type GalleryLightboxItem,
+} from "./lightbox.ts";
 import { DEFAULT_SETTINGS, normalizeSettings, type PluginSettings } from "./settings.ts";
-import { GalleryLightboxModal, type GalleryLightboxItem } from "./ui/lightbox.ts";
 import { GalleryCalloutSettingTab } from "./ui/settings-tab.ts";
 
 /** 这些区域里的点击要放行给 Obsidian（源码切换、调整大小、链接等）。 */
@@ -69,7 +73,7 @@ export default class GalleryCalloutPlugin extends Plugin {
       items.push({ src, alt: el.alt || "" });
     }
     if (!items.length) return;
-    new GalleryLightboxModal(this.app, items, initialIndex).open();
+    openGalleryLightbox(items, initialIndex);
   }
 
   async onload(): Promise<void> {
@@ -102,6 +106,7 @@ export default class GalleryCalloutPlugin extends Plugin {
     this.syncTimer = null;
     this.observer?.disconnect();
     this.observer = null;
+    closeGalleryLightbox();
     this.clearStyle();
   }
 

@@ -5,6 +5,7 @@ import {
   mkdirSync,
   readFileSync,
   statSync,
+  writeFileSync,
 } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -13,6 +14,9 @@ import { resolvePluginDir } from "./build/target.mjs";
 
 const projectRoot = dirname(fileURLToPath(import.meta.url));
 const outFile = join(projectRoot, "main.js");
+const outCss = join(projectRoot, "styles.css");
+const vendorCssFiles = [join(projectRoot, "node_modules/lightgallery/css/lightgallery.css")];
+const ownCssFile = join(projectRoot, "src/styles.css");
 
 const argv = process.argv.slice(2);
 const prod = argv.includes("production") || argv.includes("--production");
@@ -68,6 +72,28 @@ if (targetDir) {
 const result = spawnSync(exe, args, { stdio: "inherit" });
 const status = result.status ?? 1;
 if (status !== 0) process.exit(status);
+
+// 生成合并后的 styles.css：lightGallery 官方样式 + 插件自身样式
+try {
+  const chunks = [];
+  for (const file of vendorCssFiles) {
+    if (!existsSync(file)) {
+      console.error(`未找到样式文件：${file}\n请先执行 npm install。`);
+      process.exit(1);
+    }
+    chunks.push(`/* vendor: lightgallery */\n${readFileSync(file, "utf8").trim()}`);
+  }
+  if (existsSync(ownCssFile)) {
+    chunks.push(`/* gallery-callout */\n${readFileSync(ownCssFile, "utf8").trim()}`);
+  }
+  writeFileSync(outCss, chunks.join("\n\n") + "\n", "utf8");
+  console.log(`[build] 已生成样式：${outCss}`);
+} catch (error) {
+  console.error(
+    `[build] 生成样式失败：${error instanceof Error ? error.message : String(error)}`,
+  );
+  process.exit(1);
+}
 
 if (targetDir) {
   try {

@@ -17,7 +17,7 @@
 
 多图单元为 1:1 方格（`object-fit: cover`），整体网格宽度等于九宫格边长。图片可以每行一张，也可以写在同一行（换行产生的 `<br>` 会被隐藏，不会占格）。
 
-点击九宫格图片会打开放大预览弹窗；同一九宫格内可用鼠标左右拖动切换上一张/下一张（无左右按钮，也支持 ←/→ 方向键），底部显示 `当前 / 总数`；只有点击嵌入右上角的操作按钮（源码切换等）才会显示源码。
+点击九宫格图片会用 [lightGallery](https://www.lightgalleryjs.com/) 打开灯箱：同一九宫格内可用鼠标左右拖动切换上一张/下一张（关闭了左右按钮，也支持 ←/→ 方向键、Esc 关闭、计数器）；只有点击嵌入右上角的操作按钮（源码切换等）才会显示源码。
 
 ## 用法
 
@@ -57,11 +57,18 @@
 npm install
 npm run check          # tsc 类型检查
 npm test               # node --test 单测
-npm run build          # 构建 main.js 到项目目录
+npm run build          # 构建 main.js 与合并后的 styles.css 到项目目录
 npm run build-to-workdir   # 构建并交付到 vault 插件目录
 ```
 
 交付目录解析顺序：环境变量 `GALLERY_CALLOUT_PLUGIN_DIR` > `workdir.json` 的 `pluginDir` > 默认 `/mnt/e/ObsidianVault/.obsidian/plugins/gallery-callout`。
+
+样式源码在 `src/styles.css`；构建时会把 `node_modules/lightgallery/css/lightgallery.css` 与 `src/styles.css` 合并生成根目录 `styles.css`（已 gitignore）再交付。
+
+## 依赖与许可
+
+- 灯箱使用 `lightgallery`（v3，`GPL-3.0-only OR LicenseRef-Commercial`）。本项目按其 GPLv3 选项以 `GPL-3.0-only` 发布；如需闭源分发需购买 lightGallery 商业许可并在 `src/lightbox.ts` 的 `licenseKey` 中填入。
+- 当前 `licenseKey` 使用评估键 `0000-0000-000-0000`（功能不受限，控制台会有一条提示）。
 
 ## 设计文档
 
