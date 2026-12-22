@@ -1,7 +1,7 @@
 /* Gallery Callout：把 > [!gallery] 渲染成 Handsome 主题风格的九宫格。
  *
  * 布局规则（对齐 halo-theme-handsome 瞬间九宫格）：
- * - 1 张：保持原比例，宽、高均不超过九宫格整体边长（--gallery-callout-width，默认 75%）
+ * - 1 张：保持原比例，宽、高均不超过九宫格整体边长（--gallery-callout-width，默认 50%）
  * - 2 / 4 张：两列
  * - 3 / 5..9 张：三列
  * - 超过 9 张：只显示前 9 张
@@ -33,7 +33,7 @@ body.gallery-callout-hide-title .callout[data-callout="gallery"] > .callout-titl
   );
   align-items: start;
   gap: var(--gallery-callout-gap, 5px);
-  width: var(--gallery-callout-width, 75%);
+  width: var(--gallery-callout-width, 50%);
   max-width: 100%;
   padding: 0;
   overflow: visible;
@@ -86,7 +86,7 @@ body.gallery-callout-hide-title .callout[data-callout="gallery"] > .callout-titl
 .callout[data-callout="gallery"][data-gallery-count="1"] > .callout-content {
   display: block;
   width: auto;
-  max-width: var(--gallery-callout-width, 75%);
+  max-width: var(--gallery-callout-width, 50%);
 }
 
 .callout[data-callout="gallery"][data-gallery-count="1"] > .callout-content > p {
@@ -100,7 +100,7 @@ body.gallery-callout-hide-title .callout[data-callout="gallery"] > .callout-titl
   width: auto;
   height: auto;
   max-width: 100%;
-  max-height: var(--gallery-callout-width-cqw, 75cqw);
+  max-height: var(--gallery-callout-width-cqw, 50cqw);
   aspect-ratio: auto;
   overflow: visible;
   object-fit: contain;
@@ -117,7 +117,7 @@ body.gallery-callout-hide-title .callout[data-callout="gallery"] > .callout-titl
   width: auto;
   height: auto;
   max-width: 100%;
-  max-height: var(--gallery-callout-width-cqw, 75cqw);
+  max-height: var(--gallery-callout-width-cqw, 50cqw);
   object-fit: contain;
   border-radius: var(--gallery-callout-radius, 5px);
   cursor: zoom-in;

@@ -18,7 +18,7 @@ export class GalleryCalloutSettingTab extends PluginSettingTab {
     new Setting(containerEl)
       .setName("九宫格边长")
       .setDesc(
-        "3×3 九宫格的整体边长占笔记宽度的百分比（默认 75%）。单张图片保持原比例且宽高都不超过它；多图网格总宽等于它。",
+        "3×3 九宫格的整体边长占笔记宽度的百分比（默认 50%）。单张图片保持原比例且宽高都不超过它；多图网格总宽等于它。",
       )
       .addSlider((slider) =>
         slider

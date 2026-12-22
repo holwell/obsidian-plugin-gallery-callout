@@ -16,7 +16,7 @@ export interface PluginSettings {
 }
 
 export const DEFAULT_SETTINGS: PluginSettings = {
-  widthPercent: 75,
+  widthPercent: 50,
   columns: 3,
   gap: 5,
   radius: 5,

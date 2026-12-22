@@ -1,7 +1,7 @@
 {
   "id": "gallery-callout",
   "name": "Gallery Callout",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "minAppVersion": "1.5.0",
   "description": "把 > [!gallery] callout 渲染成 Handsome 主题风格的九宫格；图片仍用标准 Markdown 嵌入，不装插件时退化为引用块。",
   "author": "lhw",
