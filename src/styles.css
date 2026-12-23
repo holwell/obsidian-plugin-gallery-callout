@@ -10,11 +10,14 @@
  * 由 src/dom.ts 写入。九宫格边长是笔记宽度的百分比，用 cqw 让单图最大高度等于同一长度。
  */
 
-.callout[data-callout="gallery"] {
+.callout[data-callout="gallery"],
+.callout[data-callout="gallery"]:hover {
   /* 作为容器查询容器：cqw = 1% 的笔记内容宽度（callout 宽度即整行宽度） */
   container-type: inline-size;
   background: transparent;
   border: none;
+  box-shadow: none;
+  outline: none;
   padding: 0;
   margin: 8px 0;
   mix-blend-mode: normal;
