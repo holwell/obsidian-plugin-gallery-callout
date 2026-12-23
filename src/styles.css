@@ -23,6 +23,13 @@
   mix-blend-mode: normal;
 }
 
+/* 去掉 Live Preview 下包裹 callout 的 .cm-embed-block 悬停阴影（核心规则加在父层，不是 .callout 本身） */
+.markdown-source-view.mod-cm6 .cm-embed-block:has(.callout[data-callout="gallery"]):hover {
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  overflow: visible !important;
+}
+
 body.gallery-callout-hide-title .callout[data-callout="gallery"] > .callout-title {
   display: none;
 }
